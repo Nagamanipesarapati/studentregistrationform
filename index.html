@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>forms</title>
+</head>
+
+
+<body>
+    <h1>Student Registration Form</h1>
+    <form class="box" action="/process.php" onsubmit="return validateForm()">
+
+        <h3>Personal Details</h3>
+        <div class="box1">
+            <label for="name">Full Name </label>
+            <input type="text" id="name" name="name"><br><br>
+
+            <label for="dob">Date Of Birth </label>
+            <input type="date" id="dob" name="dob"><br><br>
+
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label><br><br>
+
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10">
+        </div>
+        <h3>Address Details</h3>
+        <div class="box1">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address"><br><br>
+
+            <label for="city">City</label>
+            <input type="text" id="city" name="city"><br><br>
+
+            <label for="state">State:</label>
+            <select id="state" name="state">
+                <option value="">-- Select State --</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+            </select><br><br>
+
+            <label for="pincode">Pin Code</label>
+            <input type="number" id="pincode" name="pincode"><br>
+        </div>
+
+        <h3>Academic Details</h3>
+        <div class="box1">
+            <label for="course">Course:</label>
+            <select id="course" name="course" onchange="showBranch()">
+                <option value="">-- Select Course --</option>
+                <option value="MBA">MBA</option>
+                <option value="MCA">MCA</option>
+                <option value="BTECH">B.Tech</option>
+            </select><br><br>
+
+            <div id="branchDiv" style="display:none;">
+                <label for="branch">Branch:</label>
+                <select id="branch" name="branch">
+                    <option value="">-- Select Branch --</option>
+                    <option value="CSE">Computer Science & Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="ECE">Electronics & Communication Engineering</option>
+                    <option value="EEE">Electrical & Electronics Engineering</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="AIML">AI & Machine Learning</option>
+                    <option value="DS">Data Science</option>
+                </select><br><br>
+            </div>
+
+            <label for="prev">Previous Qualification</label>
+            <input type="text" id="prev" name="prev"><br><br>
+
+            <label for="percentage">Percentage</label>
+            <input type="number" id="percentage" name="percentage" step="0.01"><br><br>
+
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com">
+        </div>
+        <h3>Declaration</h3>
+        <div class="box1">
+            <input type="checkbox" id="declare" name="declare" required>
+            <label for="declare">
+                I declare that I have read the guidelines and satisfy the eligibility criteria for this course. I agree
+                to abide by the rules and regulations of the institution. I confirm that the documents and details
+                submitted are authentic.
+            </label><br><br>
+        </div>
+        <div class="button1">
+            <button type="submit">Submit</button>
+        </div>
+
+        <script>
+            function showBranch() {
+                var course = document.getElementById("course").value;
+                var branchDiv = document.getElementById("branchDiv");
+                branchDiv.style.display = (course === "BTECH") ? "block" : "none";
+            }
+
+            function validateForm() {
+
+                var name = document.getElementById("name").value;
+                if (name.trim() === "") { alert("Please enter Full Name"); return false; }
+
+                var dob = document.getElementById("dob").value;
+                if (dob === "") { alert("Please select Date of Birth"); return false; }
+
+                var gender = document.querySelector('input[name="gender"]:checked');
+                if (!gender) { alert("Please select your Gender"); return false; }
+
+                var phone = document.getElementById("phone").value;
+                if (!/^[6-9]\d{9}$/.test(phone)) {
+                    alert("Enter a valid 10-digit mobile number starting with 6-9");
+                    return false;
+                }
+
+
+                var address = document.getElementById("address").value;
+                if (address.trim() === "") { alert("Please enter Address"); return false; }
+
+                var city = document.getElementById("city").value;
+                if (city.trim() === "") { alert("Please enter City"); return false; }
+
+                var state = document.getElementById("state").value;
+                if (state === "") { alert("Please select a State"); return false; }
+
+                var pincode = document.getElementById("pincode").value;
+                if (pincode === "" || pincode.length < 6) { alert("Please enter a valid 6-digit Pin Code"); return false; }
+
+
+                var course = document.getElementById("course").value;
+                if (course === "") { alert("Please select a Course"); return false; }
+
+
+                if (course === "BTECH") {
+                    var branch = document.getElementById("branch").value;
+                    if (branch === "") { alert("Please select a Branch"); return false; }
+                }
+
+                var prev = document.getElementById("prev").value;
+                if (prev.trim() === "") { alert("Please enter Previous Qualification"); return false; }
+
+                var percentage = document.getElementById("percentage").value;
+                if (percentage === "" || percentage < 0 || percentage > 100) {
+                    alert("Please enter a valid Percentage (0-100)");
+                    return false;
+                }
+
+
+                var email = document.getElementById("email").value;
+                var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) { alert("Please enter a valid Email Address"); return false; }
+
+
+                var declare = document.getElementById("declare");
+                if (!declare.checked) { alert("Please check the Declaration box"); return false; }
+
+                alert("Form submitted successfully!");
+                const studentData = {
+                    name: document.getElementById("name").value,
+                    dob: document.getElementById("dob").value,
+                    gender: document.querySelector('input[name="gender"]:checked').value,
+                    phone: document.getElementById("phone").value,
+                    address: document.getElementById("address").value,
+                    city: document.getElementById("city").value,
+                    state: document.getElementById("state").value,
+                    pincode: document.getElementById("pincode").value,
+                    course: document.getElementById("course").value,
+                    branch: document.getElementById("branch").value,
+                    prev: document.getElementById("prev").value,
+                    percentage: document.getElementById("percentage").value,
+                    email: document.getElementById("email").value
+                };
+
+
+                let students = JSON.parse(localStorage.getItem("studentsList")) || [];
+
+
+                students.push(studentData);
+
+
+                localStorage.setItem("studentsList", JSON.stringify(students));
+
+                alert("Data saved to Local Storage successfully!");
+
+
+                document.querySelector('form').reset();
+                document.getElementById("branchDiv").style.display = "none";
+
+                return false;
+                return false;
+            }
+
+        </script>
+    </form>
+</body>
+
+</html>
